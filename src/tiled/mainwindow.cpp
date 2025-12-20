@@ -3424,13 +3424,16 @@ void MainWindow::initLuaTileTools()
         }
     }
 
-    // Load the application's LuaTools.txt.
+    // Load the application's LuaTools.txt (only if different from user's config)
     Lua::LuaToolFile file2;
-    fileName = Preferences::instance()->appConfigPath(QLatin1String("LuaTools.txt"));
-    if (QFileInfo(fileName).exists()) {
-        if (file2.read(fileName)) {
+    QString appFileName = Preferences::instance()->appConfigPath(QLatin1String("LuaTools.txt"));
+    // Normalize paths for comparison to handle relative path differences
+    QString normalizedUserPath = QDir(fileName).absolutePath();
+    QString normalizedAppPath = QDir(appFileName).absolutePath();
+    if (QFileInfo(appFileName).exists() && normalizedAppPath != normalizedUserPath) {
+        if (file2.read(appFileName)) {
             toolsInfo += file2.takeTools();
-//            mTxtModifiedTime2 = QFileInfo(fileName).lastModified();
+//            mTxtModifiedTime2 = QFileInfo(appFileName).lastModified();
         } else {
             QMessageBox::warning(MainWindow::instance(), tr("Error Reading LuaTools.txt"),
                                  file2.errorString());

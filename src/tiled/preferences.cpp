@@ -150,9 +150,21 @@ Preferences::Preferences()
     mMapsDirectory = mSettings->value(QLatin1String("Current"), QString()).toString();
     mSettings->endGroup();
 
-    QString configPath = QDir::homePath() + QLatin1Char('/') + QLatin1String(".TileZed");
-    mConfigDirectory = mSettings->value(QLatin1String("ConfigDirectory"),
-                                        configPath).toString();
+    // Check if ConfigDirectory is already set
+    if (!mSettings->contains(QLatin1String("ConfigDirectory"))) {
+        // First run - prefer app config directory if it exists
+        QString appCfgPath = QCoreApplication::applicationDirPath() + QLatin1String("/../config");
+        if (QDir(appCfgPath).exists()) {
+            mConfigDirectory = QDir::cleanPath(appCfgPath);
+        } else {
+            mConfigDirectory = QDir::homePath() + QLatin1Char('/') + QLatin1String(".TileZed");
+        }
+        mSettings->setValue(QLatin1String("ConfigDirectory"), mConfigDirectory);
+    } else {
+        QString configPath = QDir::homePath() + QLatin1Char('/') + QLatin1String(".TileZed");
+        mConfigDirectory = mSettings->value(QLatin1String("ConfigDirectory"),
+                                            configPath).toString();
+    }
 
     mThumbnailsDirectory = mSettings->value(QLatin1String("Thumbnails/Directory"), QString()).toString();
 
@@ -424,7 +436,7 @@ QString Preferences::appConfigPath() const
 #elif defined(Q_OS_MACOS)
     return QCoreApplication::applicationDirPath() + QLatin1String("/../Config");
 #elif defined(Q_OS_UNIX)
-    return QCoreApplication::applicationDirPath() + QLatin1String("/../share/tilezed/config");
+    return QCoreApplication::applicationDirPath() + QLatin1String("/../config");
 #else
 #error "wtf system is this???"
 #endif
@@ -442,7 +454,7 @@ QString Preferences::docsPath() const
 #elif defined(Q_OS_MACOS)
     return QCoreApplication::applicationDirPath() + QLatin1String("/../Docs");
 #elif defined(Q_OS_UNIX)
-    return QCoreApplication::applicationDirPath() + QLatin1String("/../share/tilezed/docs");
+    return QCoreApplication::applicationDirPath() + QLatin1String("/../docs");
 #else
 #error "wtf system is this???"
 #endif
@@ -460,7 +472,7 @@ QString Preferences::luaPath() const
 #elif defined(Q_OS_MACOS)
     return QCoreApplication::applicationDirPath() + QLatin1String("/../Lua");
 #elif defined(Q_OS_UNIX)
-    return QCoreApplication::applicationDirPath() + QLatin1String("/../share/tilezed/lua");
+    return QCoreApplication::applicationDirPath() + QLatin1String("/../lua");
 #else
 #error "wtf system is this???"
 #endif
