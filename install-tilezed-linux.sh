@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Simple per-user installer for TileZed on Linux.
-# Installs desktop entry and MIME type to open .tbx with TileZed.
+# Installs desktop entry and MIME type to open .tmx with TileZed.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -24,7 +24,7 @@ DESKTOP_NAME="tilezed.desktop"
 DESKTOP_DIR="$HOME/.local/share/applications"
 MIME_PACKAGES_DIR="$HOME/.local/share/mime/packages"
 MIME_DB_DIR="$HOME/.local/share/mime"
-MIME_TYPE="application/x-tilezed-tbx"
+MIME_TYPE="application/x-tilezed-tmx"
 ICON_PATH="$APP_DIR/icons/tilezed.png"
 
 echo "Installing TileZed desktop + MIME integration (user-level)"
@@ -59,8 +59,8 @@ EOF
 echo "Installed desktop entry: $DESKTOP_TARGET"
 
 # Install MIME package (prefer bundled file if present)
-MIME_SRC_XML="$APP_DIR/mime/packages/tilezed-tbx.xml"
-MIME_TARGET_XML="$MIME_PACKAGES_DIR/tilezed-tbx.xml"
+MIME_SRC_XML="$APP_DIR/mime/packages/tilezed-tmx.xml"
+MIME_TARGET_XML="$MIME_PACKAGES_DIR/tilezed-tmx.xml"
 
 if [[ -f "$MIME_SRC_XML" ]]; then
   cp "$MIME_SRC_XML" "$MIME_TARGET_XML"
@@ -69,8 +69,8 @@ else
 <?xml version="1.0" encoding="UTF-8"?>
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
   <mime-type type="$MIME_TYPE">
-    <comment>TileZed building file</comment>
-    <glob pattern="*.tbx"/>
+    <comment>TileZed map file</comment>
+    <glob pattern="*.tmx"/>
   </mime-type>
   </mime-info>
 EOF
@@ -91,6 +91,6 @@ if command -v xdg-mime >/dev/null 2>&1; then
   xdg-mime default "$DESKTOP_NAME" "$MIME_TYPE" || true
 fi
 
-echo "Done. .tbx files should now open in TileZed."
-echo "Test: xdg-open /path/to/file.tbx"
+echo "\n✓ Done. .tmx files should now open in TileZed."
+echo "Test: xdg-open /path/to/file.tmx"
 echo "You can also launch with: $LAUNCHER"

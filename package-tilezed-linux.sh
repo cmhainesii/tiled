@@ -179,10 +179,10 @@ fi
 
 # Copy MIME package definition into the distribution
 echo "Copying MIME definition..."
-if [ -f "${SCRIPT_DIR}/share/mime/packages/tilezed-tbx.xml" ]; then
+if [ -f "${SCRIPT_DIR}/share/mime/packages/tilezed-tmx.xml" ]; then
     mkdir -p "${TILEZED_DIR}/mime/packages"
-    cp "${SCRIPT_DIR}/share/mime/packages/tilezed-tbx.xml" "${TILEZED_DIR}/mime/packages/"
-    echo "  - mime/packages/tilezed-tbx.xml"
+    cp "${SCRIPT_DIR}/share/mime/packages/tilezed-tmx.xml" "${TILEZED_DIR}/mime/packages/"
+    echo "  - mime/packages/tilezed-tmx.xml"
 fi
 
 # Copy simple user installer script
@@ -241,7 +241,7 @@ echo "  │   └── *.lua, *.png"
 echo "  ├── config/"
 echo "  │   └── *.txt (config files)"
 echo "  ├── mime/"
-echo "  │   └── packages/tilezed-tbx.xml"
+echo "  │   └── packages/tilezed-tmx.xml"
 echo "  ├── tilezed.desktop"
 echo "  ├── icons/"
 echo "  │   └── tilezed.png"
