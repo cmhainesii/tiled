@@ -1,3 +1,12 @@
+Welcome to my fork of Drazion's Unofficial Project Zomboid Build 42 Mapping Tools
+
+Linux Releae & Repository maintained by @Tourian on PZ Unoffical Mapping Discord
+github.com/cmhainesii/tiled
+
+All releases are Compiled on Ubuntu 22.04 and tested on Arch Linux & Ubuntu 22.04
+
+Current active branch: b42-linux-release-fixes
+
 Tiled Map Editor - http://www.mapeditor.org/
 
 About Tiled
