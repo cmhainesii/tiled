@@ -170,6 +170,42 @@ else
     exit 1
 fi
 
+# Copy desktop entry for installer to use
+echo "Copying desktop entry..."
+if [ -f "${SCRIPT_DIR}/tilezed.desktop" ]; then
+    cp "${SCRIPT_DIR}/tilezed.desktop" "${TILEZED_DIR}/tilezed.desktop"
+    echo "  - tilezed.desktop"
+fi
+
+# Copy MIME package definition into the distribution
+echo "Copying MIME definition..."
+if [ -f "${SCRIPT_DIR}/share/mime/packages/tilezed-tbx.xml" ]; then
+    mkdir -p "${TILEZED_DIR}/mime/packages"
+    cp "${SCRIPT_DIR}/share/mime/packages/tilezed-tbx.xml" "${TILEZED_DIR}/mime/packages/"
+    echo "  - mime/packages/tilezed-tbx.xml"
+fi
+
+# Copy simple user installer script
+echo "Copying installer script..."
+if [ -f "${SCRIPT_DIR}/install-tilezed-linux.sh" ]; then
+    cp "${SCRIPT_DIR}/install-tilezed-linux.sh" "${TILEZED_DIR}/install.sh"
+    chmod +x "${TILEZED_DIR}/install.sh"
+    echo "  - install.sh"
+else
+    echo "  - WARNING: install-tilezed-linux.sh not found (skipping)"
+fi
+
+# Copy application icon
+echo "Copying application icon..."
+ICON_SRC_32="${SCRIPT_DIR}/src/tiled/images/tiled-icon-32.png"
+if [ -f "${ICON_SRC_32}" ]; then
+    mkdir -p "${TILEZED_DIR}/icons"
+    cp "${ICON_SRC_32}" "${TILEZED_DIR}/icons/tilezed.png"
+    echo "  - icons/tilezed.png"
+else
+    echo "  - WARNING: ${ICON_SRC_32} not found (skipping)"
+fi
+
 # Copy README to package root
 echo "Copying README..."
 if [ -f "${SCRIPT_DIR}/README-PACKAGE.txt" ]; then
@@ -204,6 +240,12 @@ echo "  ├── lua/"
 echo "  │   └── *.lua, *.png"
 echo "  ├── config/"
 echo "  │   └── *.txt (config files)"
+echo "  ├── mime/"
+echo "  │   └── packages/tilezed-tbx.xml"
+echo "  ├── tilezed.desktop"
+echo "  ├── icons/"
+echo "  │   └── tilezed.png"
+echo "  ├── install.sh"
 echo "  └── TileZed.sh (launcher)"
 echo "  "
 echo "  Tiles/"
@@ -212,6 +254,11 @@ echo ""
 echo "To test:"
 echo "  cd ${TILEZED_DIR}"
 echo "  ./TileZed.sh"
+echo ""
+echo "To install file associations (recommended):"
+echo "  cd ${TILEZED_DIR}"
+echo "  ./install.sh"
+echo "  # Then double-click any .tbx to open in TileZed"
 echo ""
 echo "To create a combined release with PZWorldEd:"
 echo "  cd ${PACKAGE_DIR}"

@@ -1950,7 +1950,7 @@ void MainWindow::launchWorldEd()
 #elif defined(Q_OS_MACOS)
     path += QLatin1String("/../WorldEd/PZWorldEd"); // FIXME: .app ?
 #else
-    path += QLatin1String("/../../WorldEd/PZWorldEd.sh");
+    path += QLatin1String("/../../PZWorldEd/PZWorldEd.sh");
 #endif
     path = QDir::cleanPath(path);
     path = QDir::toNativeSeparators(path);

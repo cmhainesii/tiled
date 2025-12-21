@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=TileZed
+Comment=Tile map editor for Project Zomboid
+Exec=TileZed %F
+TryExec=TileZed
+Icon=application-x-tiled-map
+MimeType=application/x-tilezed-tbx;
+Categories=Development;Utility;
+Terminal=false
+StartupNotify=true
