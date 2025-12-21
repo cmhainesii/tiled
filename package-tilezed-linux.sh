@@ -170,6 +170,18 @@ else
     exit 1
 fi
 
+# Copy the config launcher script
+echo "Copying launcher script..."
+if [ -f "${SCRIPT_DIR}/config.sh" ]; then
+    cp "${SCRIPT_DIR}/config.sh" "${TILEZED_DIR}/config.sh"
+    chmod +x "${TILEZED_DIR}/config.sh"
+    echo "  - config.sh"
+else
+    echo "ERROR: config.sh not found in project root"
+    exit 1
+fi
+
+
 # Copy desktop entry for installer to use
 echo "Copying desktop entry..."
 if [ -f "${SCRIPT_DIR}/tilezed.desktop" ]; then

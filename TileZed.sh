@@ -22,6 +22,5 @@ export QT_QPA_PLATFORMTHEME=generic
 export QT_QPA_PLATFORM=xcb
 # ----------------------
 
-$dirname/bin/$appname "$@"
-
+"$dirname/bin/$appname" "$@"
 # ldd $dirname/bin/$appname
