@@ -5,7 +5,7 @@ http://github.com/cmhainesii/tiled
 
 All releases are Compiled on Ubuntu 22.04 and tested on Arch Linux & Ubuntu 22.04
 
-Current active branch: b42-linux-release-fixes
+Current active branch: basements
 
 Tiled Map Editor - http://www.mapeditor.org/
 
